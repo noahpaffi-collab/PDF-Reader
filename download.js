@@ -16,7 +16,9 @@
   if (system) {
     var passend = system === 'mac' ? macKnopf : winKnopf;
     var anderer = system === 'mac' ? winKnopf : macKnopf;
+    passend.classList.remove('nicht-passend');
     passend.classList.add('passend');
+    anderer.classList.remove('passend');
     anderer.classList.add('nicht-passend');
     // passender Knopf zuerst
     passend.parentNode.insertBefore(passend, passend.parentNode.firstChild);

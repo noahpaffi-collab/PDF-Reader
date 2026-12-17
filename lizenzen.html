@@ -4,33 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Lizenzen – PDF-Reader</title>
+  <title>PDF-Reader Lizenzen</title>
   <link rel="icon" type="image/svg+xml" href="bilder/icon.svg">
   <link rel="icon" type="image/png" href="bilder/icon.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="kopf">
-    <div class="breite kopf-innen">
-      <a class="marke" href="index.html">
-        <img src="bilder/icon.svg" alt="" width="32" height="32">
-        <span>PDF-Reader</span>
-      </a>
-      <nav class="menue">
-        <a class="knopf knopf-klein" href="index.html#download">Herunterladen</a>
-      </nav>
-    </div>
+    <a class="marke" href="index.html">
+      <img src="bilder/icon.svg" alt="" width="28" height="28">
+      PDF-Reader
+    </a>
+    <nav>
+      <a href="index.html#download">Download</a>
+    </nav>
   </header>
 
-  <main class="lizenz-seite">
-    <div class="breite schmal">
+  <main>
+    <section>
       <h1>Lizenzen und verwendete Software</h1>
       <p>
         PDF-Reader baut auf diesen freien Open-Source-Projekten auf. Vielen Dank an alle, die daran mitarbeiten!
         Ihre Lizenzen erlauben die freie Nutzung und Weitergabe, solange diese Hinweise mitgeliefert werden.
       </p>
 
-      <section class="lizenz">
+      <div class="lizenz">
         <h2>Electron</h2>
         <p>Die Grundlage der App (Fenster, Programmstart). MIT-Lizenz · <a href="https://www.electronjs.org/">electronjs.org</a></p>
         <pre>Copyright (c) Electron contributors
@@ -54,27 +52,27 @@ NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
 LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
-      </section>
+      </div>
 
-      <section class="lizenz">
+      <div class="lizenz">
         <h2>Chromium</h2>
         <p>
           Electron enthält den Chromium-Browserkern, der aus vielen Teilprojekten mit eigenen Lizenzen besteht.
           Die vollständige Liste liegt jeder Installation bei: Datei <code>LICENSES.chromium.html</code>
           im Installationsordner von PDF-Reader (Windows) bzw. im App-Paket (Mac).
         </p>
-      </section>
+      </div>
 
-      <section class="lizenz">
+      <div class="lizenz">
         <h2>PDF.js</h2>
         <p>
           Zeigt die PDF-Seiten an. Copyright Mozilla Foundation und PDF.js-Mitwirkende.
           Apache-Lizenz 2.0 · <a href="https://mozilla.github.io/pdf.js/">mozilla.github.io/pdf.js</a> ·
           <a href="lizenzen/apache-2.0.txt">vollständiger Lizenztext</a>
         </p>
-      </section>
+      </div>
 
-      <section class="lizenz">
+      <div class="lizenz">
         <h2>pdf-lib</h2>
         <p>Speichert Stiftstriche, Markierungen und Texte in der PDF. MIT-Lizenz · <a href="https://pdf-lib.js.org/">pdf-lib.js.org</a></p>
         <pre>MIT License
@@ -98,15 +96,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="fuss">
-    <div class="breite fuss-innen">
-      <span>PDF-Reader</span>
-      <a href="index.html">Zurück zur Startseite</a>
-    </div>
+    <span>PDF-Reader</span>
+    <a href="index.html">Zur Startseite</a>
   </footer>
 </body>
 </html>
