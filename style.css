@@ -1,0 +1,234 @@
+/* PDF-Reader – Webseite
+   Farben passend zum App-Symbol: dunkles Blaugrau + Rot */
+:root {
+  --dunkel: #0b1120;
+  --dunkel-2: #111827;
+  --dunkel-3: #1f2937;
+  --linie: rgba(255, 255, 255, 0.09);
+  --text-hell: #f8fafc;
+  --text-grau: #94a3b8;
+  --rot: #ef4444;
+  --rot-dunkel: #dc2626;
+  --blau: #3b82f6;
+  --hell: #f8fafc;
+  --hell-text: #0f172a;
+  --hell-grau: #475569;
+  --radius: 16px;
+  --schrift: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-hell);
+  background: var(--dunkel);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+code, kbd, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: 0.9em; }
+
+.breite { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.schmal { width: min(760px, 100% - 40px); }
+
+/* ===== Kopfzeile ===== */
+.kopf {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(11, 17, 32, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--linie);
+}
+.kopf-innen { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.marke { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; }
+.menue { display: flex; align-items: center; gap: 28px; }
+.menue a { text-decoration: none; color: var(--text-grau); font-size: 15px; transition: color .15s; }
+.menue a:hover { color: var(--text-hell); }
+.menue a.knopf { color: #fff; }
+
+/* ===== Knöpfe ===== */
+.knopf {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: var(--rot); color: #fff; text-decoration: none;
+  border-radius: 12px; font-weight: 600;
+  transition: transform .15s, background .15s, box-shadow .15s;
+  box-shadow: 0 8px 24px -8px rgba(239, 68, 68, 0.6);
+}
+.knopf:hover { background: var(--rot-dunkel); transform: translateY(-2px); }
+.knopf-klein { padding: 8px 16px; font-size: 15px; box-shadow: none; }
+.knopf-gross { padding: 16px 26px; text-align: left; }
+.knopf-gross svg { width: 28px; height: 28px; fill: currentColor; flex: none; }
+.knopf-gross strong { display: block; font-size: 17px; }
+.knopf-gross small { display: block; font-weight: 400; font-size: 13px; opacity: .85; }
+.knopf-zweit { background: var(--dunkel-3); box-shadow: none; border: 1px solid var(--linie); }
+.knopf-zweit:hover { background: #2b3647; }
+.knopf-mitte { margin-top: 8px; }
+
+/* Knopf für das eigene Gerät wird hervorgehoben (setzt download.js) */
+.knopf-gross.passend { background: var(--rot); border-color: transparent; box-shadow: 0 8px 24px -8px rgba(239, 68, 68, 0.6); }
+.knopf-gross.nicht-passend { background: var(--dunkel-3); box-shadow: none; border: 1px solid var(--linie); }
+.knopf-gross.nicht-passend:hover { background: #2b3647; }
+
+/* ===== Großer Einstieg ===== */
+.held {
+  position: relative; overflow: hidden;
+  padding: 88px 0 0;
+  text-align: center;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(239, 68, 68, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 30%, rgba(59, 130, 246, 0.16), transparent 70%),
+    var(--dunkel);
+}
+.etikett {
+  display: inline-block; margin: 0 0 22px; padding: 6px 14px;
+  font-size: 14px; color: #fecaca;
+  background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 999px;
+}
+.held h1 {
+  margin: 0 0 20px;
+  font-size: clamp(38px, 6.4vw, 68px);
+  line-height: 1.06; letter-spacing: -0.03em; font-weight: 800;
+  background: linear-gradient(180deg, #fff 30%, #cbd5e1);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.unterzeile { max-width: 640px; margin: 0 auto 36px; color: var(--text-grau); font-size: 19px; }
+.downloads { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.hinweis-klein { margin: 18px 0 0; font-size: 14px; color: var(--text-grau); }
+.hinweis-klein a { color: #fca5a5; }
+
+.fenster {
+  margin: 64px auto 0; max-width: 1040px;
+  border-radius: 14px 14px 0 0; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12); border-bottom: 0;
+  background: #1c1c1c;
+  box-shadow: 0 -20px 80px -20px rgba(239, 68, 68, 0.35), 0 40px 120px rgba(0, 0, 0, 0.6);
+}
+.fenster-leiste { display: flex; gap: 8px; padding: 12px 14px; background: #2a2a2a; border-bottom: 1px solid #000; }
+.fenster-leiste i { width: 12px; height: 12px; border-radius: 50%; background: #555; }
+.fenster-leiste i:nth-child(1) { background: #ff5f57; }
+.fenster-leiste i:nth-child(2) { background: #febc2e; }
+.fenster-leiste i:nth-child(3) { background: #28c840; }
+
+/* ===== Abschnitte ===== */
+.abschnitt { padding: 104px 0; }
+.abschnitt h2, .schluss h2 {
+  margin: 0 0 12px; text-align: center;
+  font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.02em; line-height: 1.15;
+}
+.abschnitt-text { max-width: 640px; margin: 0 auto 56px; text-align: center; color: var(--text-grau); }
+
+.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.karte {
+  padding: 28px; border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--dunkel-2), rgba(17, 24, 39, 0.4));
+  border: 1px solid var(--linie);
+  transition: border-color .2s, transform .2s;
+}
+.karte:hover { border-color: rgba(239, 68, 68, 0.45); transform: translateY(-3px); }
+.karte h3 { margin: 18px 0 8px; font-size: 19px; }
+.karte p { margin: 0; color: var(--text-grau); font-size: 15.5px; }
+.symbol {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: grid; place-items: center;
+  background: rgba(239, 68, 68, 0.12); color: var(--rot);
+}
+.symbol svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Heller Abschnitt: Installieren */
+.abschnitt-hell { background: var(--hell); color: var(--hell-text); }
+.abschnitt-hell .abschnitt-text { color: var(--hell-grau); }
+.schritte-raster { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.schritte {
+  padding: 32px; border-radius: var(--radius); background: #fff;
+  border: 1px solid #e2e8f0; box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.15);
+}
+.schritte.passend { border-color: var(--rot); box-shadow: 0 10px 30px -12px rgba(239, 68, 68, 0.35); }
+.schritte h3 { margin: 0 0 18px; font-size: 22px; }
+.system-punkt::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 10px; border-radius: 50%; background: var(--rot); vertical-align: middle; }
+.schritte ol { margin: 0; padding: 0; list-style: none; counter-reset: schritt; }
+.schritte li {
+  position: relative; counter-increment: schritt;
+  padding: 0 0 18px 46px; color: var(--hell-grau); font-size: 16px;
+}
+.schritte li::before {
+  content: counter(schritt);
+  position: absolute; left: 0; top: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--hell-text); color: #fff; font-weight: 700; font-size: 14px;
+}
+.schritte li strong { color: var(--hell-text); }
+.schritte em { font-style: normal; font-weight: 600; color: var(--hell-text); }
+.schritte code { background: #f1f5f9; padding: 2px 6px; border-radius: 6px; }
+kbd { display: inline-block; padding: 1px 7px; border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 6px; background: #fff; }
+
+.extra { margin-top: 6px; padding: 14px 18px; border-radius: 12px; background: #fef2f2; border: 1px solid #fecaca; }
+.extra summary { cursor: pointer; font-weight: 600; }
+.extra p { color: var(--hell-grau); font-size: 15px; }
+.extra pre { margin: 0; padding: 12px 14px; border-radius: 8px; background: var(--hell-text); color: #e2e8f0; overflow-x: auto; }
+.extra pre code { background: none; padding: 0; color: inherit; }
+
+/* Häufige Fragen */
+.frage { border-bottom: 1px solid var(--linie); }
+.frage summary {
+  cursor: pointer; list-style: none;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 0; font-size: 18px; font-weight: 600;
+}
+.frage summary::-webkit-details-marker { display: none; }
+.frage summary::after { content: "+"; font-size: 26px; font-weight: 300; color: var(--rot); transition: transform .2s; }
+.frage[open] summary::after { transform: rotate(45deg); }
+.frage p { margin: 0 0 22px; color: var(--text-grau); }
+.frage em { font-style: normal; color: var(--text-hell); }
+#fragen h2 { margin-bottom: 32px; }
+
+/* Schluss */
+.schluss {
+  padding: 96px 0; text-align: center;
+  background: radial-gradient(ellipse 50% 60% at 50% 100%, rgba(239, 68, 68, 0.2), transparent 70%), var(--dunkel);
+  border-top: 1px solid var(--linie);
+}
+.schluss img { margin: 0 auto 20px; filter: drop-shadow(0 12px 30px rgba(239, 68, 68, 0.35)); }
+.schluss h2 { margin-bottom: 28px; }
+
+/* Fußzeile */
+.fuss { border-top: 1px solid var(--linie); padding: 28px 0; font-size: 14px; color: var(--text-grau); }
+.fuss-innen { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.fuss a { color: var(--text-grau); }
+.fuss a:hover { color: var(--text-hell); }
+
+/* ===== Lizenzseite ===== */
+.lizenz-seite { padding: 64px 0 96px; }
+.lizenz-seite h1 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.02em; margin: 0 0 12px; }
+.lizenz-seite > .breite > p { color: var(--text-grau); }
+.lizenz { margin-top: 36px; padding: 28px; border-radius: var(--radius); background: var(--dunkel-2); border: 1px solid var(--linie); }
+.lizenz h2 { margin: 0 0 4px; font-size: 22px; }
+.lizenz p { margin: 0 0 14px; color: var(--text-grau); font-size: 15px; }
+.lizenz a { color: #fca5a5; }
+.lizenz pre { margin: 0; padding: 18px; border-radius: 10px; background: var(--dunkel); color: #cbd5e1; font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
+
+/* ===== Handy und Tablet ===== */
+@media (max-width: 900px) {
+  .karten { grid-template-columns: 1fr 1fr; }
+  .schritte-raster { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .menue a:not(.knopf) { display: none; }
+  .held { padding-top: 56px; }
+  .unterzeile { font-size: 17px; }
+  .knopf-gross { width: 100%; }
+  .karten { grid-template-columns: 1fr; }
+  .abschnitt { padding: 72px 0; }
+  .schritte { padding: 24px 20px; }
+  .fenster { margin-top: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

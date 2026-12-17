@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- PDF-Reader – App-Symbol "Dunkel modern" -->
+  <rect x="12" y="12" width="232" height="232" rx="56" fill="#111827"/>
+  <path d="M84 52h62l34 34v108a8 8 0 0 1-8 8H84a8 8 0 0 1-8-8V60a8 8 0 0 1 8-8z" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M146 52v34h34" fill="none" stroke="#ffffff" stroke-width="12" stroke-linejoin="round"/>
+  <rect x="52" y="140" width="112" height="52" rx="10" fill="#ef4444"/>
+  <text x="108" y="178" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="36" fill="#ffffff">PDF</text>
+</svg>
